@@ -104,6 +104,41 @@ iframe{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
 .flow ol{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px}
 .note{font-size:.78rem;color:var(--muted)}
 
+/* 교사 메뉴 */
+.tstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tstat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tstat b{font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.tstat span{font-size:.78rem;color:var(--muted)}
+.tstat .pill{align-self:flex-start;font-size:.7rem;border-radius:999px;padding:0 8px;border:1px solid var(--line);color:var(--muted)}
+.tstat .pill.on{border-color:var(--olive);color:var(--olive)}
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.tcard .thumb{position:relative;height:150px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}
+.tcard .thumb iframe{position:absolute;top:0;left:0;width:400%;height:400%;transform:scale(.25);transform-origin:0 0;pointer-events:none;border:0}
+.tcard .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tcard .when{font-size:.74rem;color:var(--ochre);font-weight:600;letter-spacing:.03em}
+.tcard h4{margin:0;font-family:var(--display);font-size:1.1rem}
+.tcard ol{margin:0;padding-left:1.15em;font-size:.84rem;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.tcard .open{margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.btn.primary{background:var(--aegean);border-color:var(--aegean);color:var(--panel)}
+.btn.sm{padding:4px 10px;font-size:.78rem;align-self:flex-start}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tbox .phase-h{margin:0}
+.tcheck,.tlinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.86rem}
+.tcheck label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;cursor:pointer}
+.tcheck input{margin:3px 0 0;accent-color:var(--aegean)}
+.tcheck small{display:block;color:var(--muted);font-size:.74rem}
+.tcheck input:checked+span{color:var(--muted);text-decoration:line-through}
+.tlinks li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;align-items:baseline}
+.tlinks .n{font-family:var(--display);color:var(--aegean)}
+.tlinks code{font-family:ui-monospace,Consolas,monospace;font-size:.74rem;color:var(--muted);word-break:break-all}
+.row-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:1100px){.tcards{grid-template-columns:1fr}.tcard{flex-direction:row}.tcard .thumb{width:38%;height:auto;min-height:150px;border-bottom:0;border-right:1px solid var(--line)}}
+@media (max-width:860px){
+  .tstat,.tgrid{grid-template-columns:1fr}
+  .tcard{flex-direction:column}.tcard .thumb{width:auto;height:140px;border-right:0;border-bottom:1px solid var(--line)}
+}
 @media (max-width:860px){
   body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .rail{border-right:0;border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
@@ -150,6 +185,7 @@ iframe{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
         <span class="eyebrow">소크라테스식 질문 수업 · 초등 5~6학년 · 1인 1크롬북</span>
         <h2>답하는 사람에서 묻는 사람으로</h2>
         <p>질문을 쏟아내고, 나누고, 올리고, 고르고, 검증하고, 대화하고, 문항으로 키우는 7단계를 서로 이어지는 일곱 개의 앱으로 진행합니다. 왼쪽에서 차시를 고르면 이 화면 안에서 앱이 열립니다.</p>
+        <p style="margin-top:10px"><a class="btn primary" href="#T">교사 메뉴 열기</a> <span class="note">투표판·서클 보드·리포트, 수업 준비 체크, 학생에게 보낼 주소</span></p>
       </div>
 
       <div class="ladder">
@@ -170,6 +206,43 @@ iframe{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
           <li>교사 기기의 <b>질문 성장 리포트</b>는 서클 보드·투표판 기록을 자동으로 읽고, 학급 게시판에 모인 학생 줄을 붙여 넣으면 학급 통계와 학생별 피드백을 만듭니다.</li>
         </ol>
         <p class="note" style="margin:8px 0 0">자동 연결은 같은 브라우저에서 이 포털로 열었을 때만 됩니다. 모든 앱에는 예시 데이터가 들어 있고, 각 앱의 '처음부터'·'새로 시작'으로 비울 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home" id="teacher" hidden>
+    <div class="inner">
+      <div class="hero">
+        <span class="eyebrow">교사 기기에서 · 수업 흐름 순서대로</span>
+        <h2>교사 메뉴</h2>
+        <p>교사가 여는 앱 세 개와 수업 준비 도구를 모았습니다. 세 앱은 같은 기기, 같은 브라우저에서 써야 기록이 서로 이어집니다.</p>
+      </div>
+
+      <div class="tstat" id="tStat"></div>
+
+      <div class="tcards" id="tCards"></div>
+
+      <div class="tgrid">
+        <div class="tbox">
+          <div class="phase-h"><h3>수업 준비 체크</h3><span id="tCheckCount"></span></div>
+          <ul class="tcheck" id="tCheck"></ul>
+          <button class="btn sm" id="tCheckReset">체크 모두 지우기</button>
+        </div>
+        <div class="tbox">
+          <div class="phase-h"><h3>학생에게 보낼 주소</h3><span>학급 게시판에 붙여 넣기</span></div>
+          <ul class="tlinks" id="tLinks"></ul>
+          <div class="row-a"><button class="btn" id="tCopyLinks">주소 전체 복사</button><span class="note" id="tCopyNote"></span></div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <b>하루 수업이 끝나면</b>
+        <ol>
+          <li>학생들이 학급 게시판에 올린 ⟦질문⟧ 줄과 성찰을 모두 복사합니다.</li>
+          <li><b>질문 성장 리포트 → 자료 넣기</b>에 붙여 넣습니다. 서클 보드와 투표판 기록은 이 기기에서 자동으로 읽힙니다.</li>
+          <li>1차시와 7차시에는 점검지 점수를 <b>리포트 → 점검지</b>에 넣습니다.</li>
+          <li><b>학생별 피드백</b>에서 '도움 필요 순'으로 정렬해 다음 시간 지원할 학생을 확인합니다.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -195,7 +268,51 @@ const $=id=>document.getElementById(id);
 
 $("nav").innerHTML=`<li><a class="home" href="#home" data-k="home"><span class="n">⌂</span><span><b>7차시 지도</b><small>처음 화면</small></span></a></li>`+
   APPS.map(a=>`<li><a href="#${a.n}" data-k="${a.n}"><span class="n">${a.n}</span><span><b>${a.t}</b><small>${a.s}</small></span></a></li>`).join("")+
-  `<li class="sep" aria-hidden="true"></li><li><a href="#R" data-k="R"><span class="n">▤</span><span><b>${REPORT.t}</b><small>교사 · ${REPORT.s}</small></span></a></li>`;
+  `<li class="sep" aria-hidden="true"></li><li><a href="#T" data-k="T"><span class="n">✎</span><span><b>교사 메뉴</b><small>교사 앱 3개 · 준비 체크 · 학생 주소</small></span></a></li>`+
+  `<li><a href="#R" data-k="R"><span class="n">▤</span><span><b>${REPORT.t}</b><small>교사 · ${REPORT.s}</small></span></a></li>`;
+
+/* ---------- 교사 메뉴 ---------- */
+const TAPPS=[
+ {a:APPS[3],when:"4차시 · 프로젝터",steps:["모둠 질문(⟦질문⟧ 줄)을 '질문 받기'에 붙여 넣기","비슷한 질문 합치고 말 다듬기","투표 방식 고르고 손든 수 세기 → 결과 공개","1위에서 '이 질문으로 서클 열기'"]},
+ {a:APPS[5],when:"6차시 · 교사 기기",steps:["설정에서 학생 명단·탐구 질문 넣고 '새 수업으로 시작'","확신도 탭에 수업 전 확신 기록","좌석 누르고 질문 카드로 기록, 원 교대","끝나면 확신도 재투표"]},
+ {a:REPORT,when:"수업 후 · 교사 기기",steps:["학급 게시판의 학생 줄을 '자료 넣기'에 붙여 넣기","점검지 점수 넣기 (1·7차시)","수업 처방 확인, 학생별 피드백 복사","CSV로 내려받아 보관"]}];
+const CHECKS=[
+ ["1차시 전","질문 초점 문장 정하기","질문 폭풍 상단에 붙여 넣을 문장"],
+ ["1차시 전","사전 점검지 인쇄 (12문항)","7차시에 같은 점검지로 사후 점검"],
+ ["1차시 전","학급 게시판에 학생 주소 올리기","오른쪽 '주소 전체 복사' 사용"],
+ ["4차시 전","모둠별 대표 질문 ⟦질문⟧ 줄 모으기","3차시 코치에서 복사한 줄"],
+ ["5차시 전","아테네 시민 주장 고르기","도덕·AI 윤리·사회·과학 4개 중"],
+ ["6차시 전","서클 보드에 명단·탐구 질문 넣기","'새 수업으로 시작'으로 열어야 리포트에 잡힘"],
+ ["6차시 전","질문 카드 6종 인쇄해 1인 1세트","질문 화폐 규칙 안내"],
+ ["7차시 후","사후 점검지 걷어 점수 입력","리포트 → 점검지"]];
+const TKEY="socratic-portal-teacher-v1";
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function drawTeacher(){
+  // 이 기기 기록 현황
+  const ci=lsGet("socratic-circle-v1"),vo=lsGet("question-vote-v1"),rp=lsGet("question-report-v1");
+  const circleOn=ci&&!ci.sample, voteOn=vo&&!vo.example&&vo.cards&&vo.cards.length, repOn=rp&&(rp.pasted||[]).length;
+  $("tStat").innerHTML=
+   `<div><span class="pill ${circleOn?"on":""}">${circleOn?"진행 중인 수업":"기록 없음"}</span><b>${circleOn?`${ci.students.length}명 · ${ci.round}라운드`:"–"}</b><span>서클 보드 ${circleOn?`· 질문 ${ci.log.length}개 기록 · "${String(ci.topic).slice(0,24)}"`:"· 6차시에 명단을 넣고 시작"}</span></div>`+
+   `<div><span class="pill ${voteOn?"on":""}">${voteOn?"투표 자료 있음":"기록 없음"}</span><b>${voteOn?`질문 ${vo.cards.length}개`:"–"}</b><span>질문 투표판 ${voteOn?`· 모인 표 ${vo.cards.reduce((a,c)=>a+c.votes,0)}`:"· 4차시에 모둠 질문을 붙여 넣기"}</span></div>`+
+   `<div><span class="pill ${repOn?"on":""}">${repOn?"모은 기록 있음":"기록 없음"}</span><b>${repOn?`기록 ${rp.pasted.length}줄`:"–"}</b><span>질문 성장 리포트 ${repOn?`· 학생 ${new Set(rp.pasted.map(p=>p.name)).size}명`:"· 수업 후 학생 줄을 붙여 넣기"}</span></div>`;
+  $("tCards").innerHTML=TAPPS.map(t=>`<div class="tcard"><div class="thumb"><iframe src="${url(t.a)}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+    <div class="body"><span class="when">${t.when}</span><h4>${t.a.t}</h4><ol>${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+    <div class="open"><a class="btn primary" href="#${t.a.n}">포털에서 열기</a><a class="btn" href="${url(t.a)}" target="_blank" rel="noopener">새 창</a></div></div></div>`).join("");
+  const done=lsGet(TKEY)||{};
+  $("tCheck").innerHTML=CHECKS.map(([w,t,s],i)=>`<li><label><input type="checkbox" id="tc${i}" data-i="${i}" ${done[i]?"checked":""}><span><b>${t}</b> <small>${w} · ${s}</small></span></label></li>`).join("");
+  const cnt=()=>{$("tCheckCount").textContent=`${Object.values(lsGet(TKEY)||{}).filter(Boolean).length} / ${CHECKS.length} 완료`};cnt();
+  $("tCheck").querySelectorAll("input").forEach(c=>c.onchange=()=>{const d=lsGet(TKEY)||{};d[c.dataset.i]=c.checked;try{localStorage.setItem(TKEY,JSON.stringify(d))}catch(e){}cnt()});
+  $("tCheckReset").onclick=()=>{try{localStorage.removeItem(TKEY)}catch(e){}drawTeacher()};
+  const base=location.href.split("#")[0].replace(/index\.html$/,"");
+  const stuApps=APPS.filter(a=>a.who==="학생");
+  $("tLinks").innerHTML=stuApps.map(a=>`<li><span class="n">${a.n}</span><span><b>${a.t}</b><br><code>${base}#${a.n}</code></span></li>`).join("");
+  $("tCopyLinks").onclick=()=>{
+    const text="[소크라테스 질문 수업 주소]\n"+stuApps.map(a=>`${a.n}차시 ${a.t}: ${base}#${a.n}`).join("\n")+"\n※ 각 앱의 '이름' 칸에 서클 명단과 같은 이름을 써 주세요.";
+    const ok=()=>$("tCopyNote").textContent="복사했어요. 학급 게시판에 붙여 넣으세요.";
+    const fb=()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){$("tCopyNote").textContent="복사가 막혀 있어요. 위 주소를 직접 선택해 복사하세요."}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+  };
+}
 
 $("phases").innerHTML=`<div class="cards">`+APPS.map(a=>`<a class="card" href="#${a.n}">
     <div class="thumb"><iframe src="${url(a)}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
@@ -208,7 +325,15 @@ $("phases").innerHTML=`<div class="cards">`+APPS.map(a=>`<a class="card" href="#
 let current=null;
 function show(key){
   const a=ALL.find(x=>String(x.n)===key);
-  document.querySelectorAll("#nav a").forEach(x=>x.setAttribute("aria-current",x.dataset.k===(a?String(a.n):"home")?"page":"false"));
+  const isT=key==="T";
+  document.querySelectorAll("#nav a").forEach(x=>x.setAttribute("aria-current",x.dataset.k===(a?String(a.n):isT?"T":"home")?"page":"false"));
+  $("teacher").hidden=!isT;
+  if(isT){
+    current=null;$("home").hidden=true;$("frame").hidden=true;
+    $("tTitle").textContent="교사 메뉴";$("tSub").textContent="투표판 · 서클 보드 · 리포트와 수업 준비";
+    $("tWho").textContent="교사";$("tWho").hidden=false;$("tOpen").hidden=true;document.title="교사 메뉴 · 소크라테스 포털";
+    drawTeacher();return;
+  }
   if(!a){
     current=null;$("home").hidden=false;$("frame").hidden=true;
     $("tTitle").textContent="7차시 지도";$("tSub").textContent="차시를 고르면 이 화면에서 앱이 열립니다";
