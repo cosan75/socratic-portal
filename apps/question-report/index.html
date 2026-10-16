@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>질문 성장 리포트</title>
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
@@ -590,7 +592,7 @@ function drawChkTable(){
 /* ---------- 내보내기 ---------- */
 function csv(){
   const head=["이름","최고층","질문유형수","기록된질문","질문폭풍","서클질문","확신전","확신후","확신변화","점검사전","점검사후",...DOMAINS.map(d=>"사후_"+d),"잘한점","다음걸음","학생부초안"];
-  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const q=v=>{let t=String(v??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return `"${t.replace(/"/g,'""')}"`};
   return "﻿"+[head.map(q).join(","),...STU.map(({s,m,f,rec})=>[s.name,m.maxF||"",m.types.size,m.nq,s.storm||"",s.circle||"",s.conf.pre??"",s.conf.post??"",m.confTag||"",
     m.cPre?.toFixed(2)??"",m.cPost?.toFixed(2)??"",...DOMAINS.map((_,i)=>m.dPost?m.dPost[i].toFixed(1):""),f.good.join(" "),f.next.join(" "),rec].map(q).join(","))].join("\r\n");
 }
