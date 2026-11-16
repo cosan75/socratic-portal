@@ -7,129 +7,111 @@
 <meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
 <title>질문 만들기 워크시트</title>
 <meta name="description" content="학생·교사용 서·논술형 질문 만들기 워크시트 — 발문·자료·조건·채점기준을 사다리로 채우고 인쇄">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700;800;900&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+/* Layout: 한 줄 세로 흐름. 위에 이름·학년 칸, 그 아래 1~5단계 카드, 끝에 스스로 점검. 색·서체는 포털의 다른 앱과 같은 토큰 */
   :root{
-    --bg:#f4f6fb; --surface:#ffffff; --surface-2:#eef1f8; --surface-3:#e7ebf5;
-    --border:#dde3f0; --border-strong:#c7cfe2;
-    --ink:#171c2b; --ink-soft:#454e66; --muted:#7b839a;
-    --blue:#2554e6; --blue-bg:#e9effe; --blue-ink:#173a9e;
-    --purple:#7a35d6; --purple-bg:#f1e9fd; --purple-ink:#551f9e;
-    --green:#0a8a5f; --green-bg:#e2f6ee; --green-ink:#0a6046;
-    --amber:#b06a00; --amber-bg:#fbefda; --amber-ink:#7a4a00;
-    --shadow:0 1px 2px rgba(20,28,50,.05), 0 8px 24px -14px rgba(20,28,50,.18);
-    --radius:14px;
+    --bg:#eef0ec; --panel:#f8f9f6; --ink:#1f2a2a; --muted:#5f6b69; --line:#c9cfc9;
+    --aegean:#1f5f8b; --aegean-soft:#d6e5ef; --olive:#6b7a3a; --olive-soft:#e8ecd9; --used:#d9dcd6;
+    --f1:#1f5f8b; --f2:#2f7a55; --f3:#6a4a8c;
+    --display:"Gowun Batang","Nanum Myeongjo",serif;
+    --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --radius:10px;
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-      --bg:#0d0f16; --surface:#151824; --surface-2:#1c2030; --surface-3:#232839;
-      --border:#2a3043; --border-strong:#3a4258;
-      --ink:#eef0f7; --ink-soft:#b3bacd; --muted:#828aa2;
-      --blue:#7ea0ff; --blue-bg:#17203b; --blue-ink:#b9caff;
-      --purple:#bd97ff; --purple-bg:#23193b; --purple-ink:#dcc9ff;
-      --green:#43d59f; --green-bg:#122e26; --green-ink:#8bebc7;
-      --amber:#e6a94e; --amber-bg:#2c2313; --amber-ink:#f0c98a;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.7);
+      --bg:#141a1b; --panel:#1c2324; --ink:#e6ebe8; --muted:#9aa6a3; --line:#33403f;
+      --aegean:#6fb0dc; --aegean-soft:#1d3444; --olive:#a9b86c; --olive-soft:#262d1d; --used:#2a3233;
+      --f1:#6fb0dc; --f2:#6cc497; --f3:#b494d8; color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0d0f16; --surface:#151824; --surface-2:#1c2030; --surface-3:#232839;
-    --border:#2a3043; --border-strong:#3a4258;
-    --ink:#eef0f7; --ink-soft:#b3bacd; --muted:#828aa2;
-    --blue:#7ea0ff; --blue-bg:#17203b; --blue-ink:#b9caff;
-    --purple:#bd97ff; --purple-bg:#23193b; --purple-ink:#dcc9ff;
-    --green:#43d59f; --green-bg:#122e26; --green-ink:#8bebc7;
-    --amber:#e6a94e; --amber-bg:#2c2313; --amber-ink:#f0c98a;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.7);
+    --bg:#141a1b; --panel:#1c2324; --ink:#e6ebe8; --muted:#9aa6a3; --line:#33403f;
+    --aegean:#6fb0dc; --aegean-soft:#1d3444; --olive:#a9b86c; --olive-soft:#262d1d; --used:#2a3233;
+    --f1:#6fb0dc; --f2:#6cc497; --f3:#b494d8; color-scheme:dark;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
+  html,body{overflow-x:clip}
   body{margin:0; background:var(--bg); color:var(--ink);
-    font-family:"IBM Plex Sans KR",system-ui,sans-serif; line-height:1.6;
+    font-family:var(--body); font-size:16px; line-height:1.6;
     word-break:keep-all; overflow-wrap:anywhere}
-  .wrap{max-width:860px; margin:0 auto; padding:clamp(18px,4vw,44px) clamp(14px,4vw,30px) 72px}
-  h1,h2,h3,.disp{font-family:"Gothic A1",system-ui,sans-serif}
-  .eyebrow{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue)}
-  h1{font-size:clamp(24px,4.5vw,38px); font-weight:900; line-height:1.14; margin:.3em 0 .25em; letter-spacing:-.01em}
-  .lede{font-size:14px; color:var(--ink-soft); margin:0; max-width:64ch}
+  .wrap{max-width:860px; margin:0 auto; padding:18px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+  h1,h2,h3{font-family:var(--display); font-weight:700}
+  header{border-bottom:1px solid var(--line); padding-bottom:12px}
+  .eyebrow{font-size:.72rem; letter-spacing:.08em; color:var(--muted); margin:0}
+  h1{font-size:1.7rem; line-height:1.25; margin:.2em 0 .25em; text-wrap:balance}
+  .lede{font-size:.92rem; color:var(--muted); margin:0; max-width:64ch}
 
-  .toolbar{display:flex; flex-wrap:wrap; gap:9px; margin:18px 0 6px}
-  .btn{font-family:inherit; font-size:13px; font-weight:600; border:1px solid var(--border-strong); background:var(--surface); color:var(--ink-soft); padding:9px 15px; border-radius:9px; cursor:pointer; transition:.12s}
-  .btn:hover{background:var(--surface-2); color:var(--ink)}
-  .btn.primary{background:var(--blue); color:#fff; border-color:var(--blue)}
-  .btn.primary:hover{filter:brightness(1.05); color:#fff}
-  .btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
-  .saved{font-size:12px; color:var(--muted); align-self:center}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0}
+  .btn{font-family:inherit; font-size:.92rem; border:1px solid var(--line); background:var(--bg); color:var(--ink); padding:8px 14px; border-radius:6px; cursor:pointer; white-space:nowrap; transition:border-color .12s}
+  .btn:hover{border-color:var(--aegean)}
+  .btn.primary{background:var(--aegean); color:var(--panel); border-color:var(--aegean)}
+  .btn:focus-visible,input:focus-visible,textarea:focus-visible,.rung:focus-visible,.chipbtn:focus-visible{outline:2px solid var(--aegean); outline-offset:2px}
+  .saved{font-size:.8rem; color:var(--muted); align-self:center}
 
-  .info{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; margin:14px 0 24px}
-  .info .f{display:flex; flex-direction:column; gap:4px}
-  .info label{font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
-  .info input{border:none; border-bottom:1.5px solid var(--border-strong); background:transparent; color:var(--ink); font-family:inherit; font-size:14px; padding:4px 2px; outline:none}
-  .info input:focus{border-color:var(--blue)}
+  .info{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:16px 0}
+  .info .f{display:flex; flex-direction:column; gap:4px; min-width:0}
+  .info label{font-size:.82rem; color:var(--muted)}
+  .info input{width:100%; min-width:0; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-family:inherit; font-size:1rem; padding:8px 9px}
 
-  .step{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; margin-bottom:18px}
-  .step .sh{display:flex; align-items:center; gap:11px; margin-bottom:6px}
-  .step .num{flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:15px; color:#fff; background:var(--blue)}
-  .step.s2 .num{background:var(--purple)} .step.s3 .num{background:var(--green)} .step.s4 .num{background:var(--amber)} .step.s5 .num{background:var(--blue)}
-  .step h2{margin:0; font-size:18px; font-weight:800}
-  .step .desc{font-size:12.5px; color:var(--muted); margin:0 0 14px 41px}
-  textarea, .info input, .cell input{font-family:inherit}
-  textarea{width:100%; border:1.5px solid var(--border-strong); border-radius:10px; padding:11px 13px; font-size:14.5px; line-height:1.6; background:var(--surface); color:var(--ink); outline:none; resize:vertical}
-  textarea:focus{border-color:var(--blue)}
-  .lab{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin:10px 0 6px}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:16px; min-width:0}
+  .step .sh{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+  .step .num{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-size:1.05rem; color:var(--aegean); border:1.5px solid var(--aegean); font-variant-numeric:tabular-nums}
+  .step h2{margin:0; font-size:1.15rem}
+  .step .desc{font-size:.86rem; color:var(--muted); margin:0 0 12px 40px}
+  textarea{font-family:inherit; width:100%; border:1px solid var(--line); border-radius:6px; padding:9px 11px; font-size:1.02rem; line-height:1.6; background:var(--bg); color:var(--ink); resize:vertical}
+  .lab{display:block; font-size:.82rem; color:var(--muted); margin:10px 0 4px}
   .lab:first-child{margin-top:0}
 
-  /* ladder */
-  .ladder{display:flex; flex-direction:column; gap:9px; margin-bottom:6px}
-  .rung{border:1.5px solid var(--border); border-radius:11px; padding:11px 14px; cursor:pointer; transition:.12s; background:var(--surface)}
-  .rung:hover{background:var(--surface-2)}
-  .rung.sel{border-color:var(--blue); background:var(--blue-bg)}
-  .rung .rt{font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px}
-  .rung .rtag{font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:600; padding:2px 7px; border-radius:5px; background:var(--surface-3); color:var(--muted)}
-  .rung.sel .rtag{background:var(--blue); color:#fff}
-  .rung .rd{font-size:12px; color:var(--muted); margin-top:3px}
-  .rung.r1{border-left:4px solid var(--green)} .rung.r2{border-left:4px solid var(--blue)} .rung.r3{border-left:4px solid var(--purple)}
+  /* 사다리: 층 색은 포털의 1·2·3층 색과 같음 */
+  .ladder{display:flex; flex-direction:column; gap:8px; margin-bottom:8px}
+  .rung{--c:var(--f1); border:1.5px solid var(--line); border-radius:8px; padding:9px 12px; cursor:pointer; transition:border-color .12s; background:var(--panel)}
+  .rung.r2{--c:var(--f2)} .rung.r3{--c:var(--f3)}
+  .rung:hover{border-color:var(--c)}
+  .rung.sel{border-color:var(--c); background:var(--bg)}
+  .rung .rt{font-weight:600; font-size:.95rem; display:flex; align-items:center; gap:8px}
+  .rung .rtag{font-family:var(--display); font-size:.86rem; padding:0 8px; border-radius:999px; border:1.5px solid var(--c); color:var(--c)}
+  .rung.sel .rtag{background:var(--c); color:var(--panel)}
+  .rung .rd{font-size:.82rem; color:var(--muted); margin-top:2px}
 
   .helpers{margin:4px 0 12px}
-  .helpers .ht{font-size:11.5px; color:var(--muted); margin-bottom:7px}
-  .chips{display:flex; flex-wrap:wrap; gap:7px}
-  .chipbtn{font-family:inherit; font-size:12.5px; border:1px dashed var(--border-strong); background:var(--surface); color:var(--ink-soft); padding:6px 11px; border-radius:999px; cursor:pointer; transition:.12s}
-  .chipbtn:hover{border-style:solid; border-color:var(--purple); color:var(--purple-ink); background:var(--purple-bg)}
+  .helpers .ht{font-size:.82rem; color:var(--muted); margin-bottom:6px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chipbtn{font-family:inherit; font-size:.86rem; text-align:left; border:1px dashed var(--line); background:var(--panel); color:var(--ink); padding:6px 11px; border-radius:999px; cursor:pointer; transition:border-color .12s}
+  .chipbtn:hover{border-style:solid; border-color:var(--aegean); background:var(--aegean-soft)}
 
-  /* conditions */
+  /* 조건 */
   .conds{display:flex; flex-direction:column; gap:8px}
-  .cond{display:flex; align-items:center; gap:10px; font-size:13.5px}
-  .cond input[type=checkbox]{appearance:none;-webkit-appearance:none; width:19px;height:19px;flex:none; border:2px solid var(--border-strong); border-radius:6px; background:var(--surface); cursor:pointer; position:relative}
-  .cond input[type=checkbox]:checked{background:var(--amber); border-color:var(--amber)}
-  .cond input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-  .cond .ci{flex:1; border:none; border-bottom:1.5px solid var(--border); background:transparent; color:var(--ink); font-size:13.5px; padding:3px 2px; outline:none}
-  .cond .ci:focus{border-color:var(--amber)}
+  .cond{display:flex; align-items:center; gap:10px; font-size:.92rem; min-width:0}
+  .cond span{flex:none}
+  .cond input[type=checkbox]{flex:none; width:18px; height:18px; margin:0; accent-color:var(--aegean); cursor:pointer}
+  .cond .ci{flex:1; min-width:0; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-family:inherit; font-size:.92rem; padding:6px 9px}
 
-  /* scoring mini table */
-  .scoretable{width:100%; border-collapse:collapse; margin-top:4px}
-  .scoretable th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); text-align:left; padding:6px 8px; border-bottom:1px solid var(--border-strong)}
-  .scoretable td{padding:6px 8px; border-bottom:1px solid var(--border); vertical-align:top}
-  .scoretable input{width:100%; border:none; border-bottom:1.5px solid var(--border); background:transparent; color:var(--ink); font-size:13px; padding:5px 2px; outline:none}
-  .scoretable input:focus{border-color:var(--blue)}
-  .scoretable .pc{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--ink-soft); white-space:nowrap; width:36px; text-align:center}
+  /* 채점기준 표 */
+  .scoretable{width:100%; border-collapse:collapse; margin-top:4px; table-layout:fixed}
+  .scoretable th{font-size:.8rem; font-weight:600; color:var(--muted); text-align:left; padding:6px 6px; border-bottom:1px solid var(--line)}
+  .scoretable td{padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top}
+  .scoretable input{width:100%; min-width:0; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-family:inherit; font-size:.9rem; padding:6px 8px}
+  .scoretable .pc{font-family:var(--display); color:var(--aegean); white-space:nowrap; width:44px; text-align:center; font-variant-numeric:tabular-nums}
 
-  /* self-check */
-  .selfcheck{background:var(--green-bg); border-radius:var(--radius); padding:16px 18px}
-  .selfcheck h2{margin:0 0 10px; font-size:16px; font-weight:800; color:var(--green-ink)}
-  .selfcheck ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
-  .selfcheck label{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--ink); cursor:pointer}
-  .selfcheck input{appearance:none;-webkit-appearance:none; width:19px;height:19px;flex:none;margin-top:1px; border:2px solid var(--green); border-radius:6px; background:var(--surface); cursor:pointer; position:relative}
-  .selfcheck input:checked{background:var(--green)}
-  .selfcheck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  /* 스스로 점검 */
+  .selfcheck{background:var(--olive-soft); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .selfcheck h2{margin:0 0 10px; font-size:1.1rem}
+  .selfcheck ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .selfcheck label{display:flex; gap:10px; align-items:flex-start; font-size:.92rem; cursor:pointer}
+  .selfcheck input{flex:none; width:18px; height:18px; margin:4px 0 0; accent-color:var(--olive); cursor:pointer}
 
-  footer{margin-top:30px; padding-top:18px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); line-height:1.7}
-  footer code{font-family:"IBM Plex Mono",monospace; font-size:11px; background:var(--surface-2); padding:1px 6px; border-radius:5px}
+  footer{margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); line-height:1.7}
+  footer code{font-family:ui-monospace,Consolas,monospace; font-size:.76rem; background:var(--panel); padding:1px 6px; border-radius:4px}
 
-  @media (max-width:640px){ .info{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .info{grid-template-columns:repeat(2,minmax(0,1fr))} .step .desc{margin-left:0} }
+  @media (max-width:420px){ .cond{flex-wrap:wrap} .cond .ci{flex-basis:100%} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   @media print{
-    :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#f2f2f2;--border:#bbb;--border-strong:#777;--ink:#000;--ink-soft:#222;--muted:#555;--shadow:none}
+    :root{--bg:#fff;--panel:#fff;--line:#999;--ink:#000;--muted:#444;--aegean:#000;--olive-soft:#fff;--f1:#000;--f2:#000;--f3:#000}
     body{background:#fff}.wrap{max-width:none;padding:0}.noprint{display:none!important}
-    .step,.info,.selfcheck{box-shadow:none;border:1px solid #999;break-inside:avoid}
+    .step,.info,.selfcheck{break-inside:avoid}
     .rung.sel{background:#eee!important} .chipbtn{display:none}
     textarea{min-height:70px}
   }
@@ -175,9 +157,9 @@
     <div class="sh"><span class="num">3</span><h2>질문 사다리로 발문 만들기</h2></div>
     <p class="desc">어느 <b>사다리 층</b>의 질문을 만들지 고르고, 아래 도우미 문장을 눌러 발문을 완성하세요.</p>
     <div class="ladder">
-      <div class="rung r1" data-rung="0"><div class="rt"><span class="rtag">1층</span>사실 확인</div><div class="rd">자료에서 찾기·요약하기</div></div>
-      <div class="rung r2" data-rung="1"><div class="rt"><span class="rtag">2층</span>연결·설명</div><div class="rd">까닭 설명·비교·근거 들기</div></div>
-      <div class="rung r3" data-rung="2"><div class="rt"><span class="rtag">3층</span>전이·주장</div><div class="rd">역할 취하기·찬반 주장·해결책</div></div>
+      <div class="rung r1" data-rung="0" role="button" tabindex="0"><div class="rt"><span class="rtag">1층</span>사실 확인</div><div class="rd">자료에서 찾기·요약하기</div></div>
+      <div class="rung r2" data-rung="1" role="button" tabindex="0"><div class="rt"><span class="rtag">2층</span>연결·설명</div><div class="rd">까닭 설명·비교·근거 들기</div></div>
+      <div class="rung r3" data-rung="2" role="button" tabindex="0"><div class="rt"><span class="rtag">3층</span>전이·주장</div><div class="rd">역할 취하기·찬반 주장·해결책</div></div>
     </div>
     <div class="helpers">
       <div class="ht">✎ 도우미 문장 (누르면 발문에 추가)</div>
@@ -204,7 +186,7 @@
     <div class="sh"><span class="num">5</span><h2>채점기준 만들기</h2></div>
     <p class="desc">무엇을 보고 점수를 줄지 <b>채점요소</b>를 정하고, 2·1·0점일 때 답이 어떤 모습인지 써요.</p>
     <table class="scoretable">
-      <thead><tr><th style="width:26%">채점요소</th><th class="pc">2점</th><th>2점일 때 답의 모습</th></tr></thead>
+      <thead><tr><th style="width:30%">채점요소</th><th class="pc">2점</th><th>2점일 때 답의 모습</th></tr></thead>
       <tbody>
         <tr><td><input data-k="e1" placeholder="예: 근거의 타당성"></td><td class="pc">2</td><td><input data-k="e1_2" placeholder="자료를 근거로 정확히 썼다"></td></tr>
         <tr><td></td><td class="pc">1</td><td><input data-k="e1_1" placeholder="근거를 썼으나 일부 부족"></td></tr>
@@ -250,7 +232,7 @@ function selRung(r){
   document.querySelectorAll(".rung").forEach((x,i)=>x.classList.toggle("sel", i===r));
   renderChips(); save();
 }
-document.querySelectorAll(".rung").forEach((el,i)=>el.addEventListener("click",()=>selRung(i)));
+document.querySelectorAll(".rung").forEach((el,i)=>{el.addEventListener("click",()=>selRung(i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selRung(i)}})});
 chips.addEventListener("click",e=>{
   const b=e.target.closest(".chipbtn"); if(!b) return;
   const s=STARTERS[rung][+b.dataset.i];
