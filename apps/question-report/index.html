@@ -207,6 +207,16 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(
 
   <!-- 자료 넣기 -->
   <section id="tab-in" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="panel" id="srvPanel" hidden>
+      <h2>선생님 서버에서 불러오기</h2>
+      <p class="note">학내 서버(파이4)에 모인 기록을 가져옵니다. 게임(Luanti) 정거장과 웹 앱에서 낸 질문이 함께 들어와요. 같은 기록은 한 번만 들어가요.</p>
+      <div class="row">
+        <label class="note" for="srvSrc">출처</label><select id="srvSrc"><option value="">전체</option><option value="luanti">게임</option><option value="web">웹</option></select>
+        <label class="note" for="srvLesson">차시</label><select id="srvLesson"><option value="">전체</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+        <label class="note" for="srvPin">교사 PIN</label><input type="password" id="srvPin" inputmode="numeric" autocomplete="off" style="width:8em">
+        <button class="btn primary" id="srvBtn">불러오기</button><span class="msg" id="srvMsg" aria-live="polite"></span>
+      </div>
+    </div>
     <div class="grid2">
       <div class="panel">
         <h2>학생 기록 붙여 넣기</h2>
@@ -267,6 +277,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(
 </div>
 <div class="tip" id="tip"></div>
 
+<script src="../../bridge.js"></script>
 <script>
 const TYPES=[
  {k:"clar",e:"🔍",n:"명료화",lv:1},{k:"evid",e:"📎",n:"이유·증거",lv:2},{k:"assm",e:"🧱",n:"가정",lv:2},
@@ -558,6 +569,20 @@ $("importBtn").onclick=()=>{const o=parsePaste($("paste").value);save();
   const t=o.q+o.r+o.s;$("inMsg").className="msg"+(t?"":" err");
   $("inMsg").textContent=t?`질문 ${o.q}개, 성찰 ${o.r}개, 질문 폭풍 목록 ${o.s}개를 넣었어요.`:"읽을 수 있는 기록이 없어요. 형식을 확인해 주세요.";
   if(t)$("paste").value="";render()};
+/* 학내 판: 선생님 서버(브리지)에서 불러오기 — GitHub 판에서는 패널이 숨은 채로 남음 */
+if(window.SocraticBridge)SocraticBridge.ready.then(on=>{if(!on)return;$("srvPanel").hidden=false;
+  $("srvPin").value=sessionStorage.getItem("socratic-pin")||""});
+$("srvBtn").onclick=async()=>{
+  const pin=$("srvPin").value.trim(),m=$("srvMsg");
+  if(!pin){m.className="msg err";m.textContent="교사 PIN을 넣어 주세요.";return}
+  const q=new URLSearchParams();if($("srvSrc").value)q.set("source",$("srvSrc").value);if($("srvLesson").value)q.set("lesson",$("srvLesson").value);
+  m.className="msg";m.textContent="불러오는 중…";
+  const r=await SocraticBridge.getText("/api/answers.txt"+(q.toString()?"?"+q:""),pin);
+  if(!r.ok){m.className="msg err";m.textContent=r.status===401?"PIN이 맞지 않아요.":"서버에 연결되지 않아요.";return}
+  sessionStorage.setItem("socratic-pin",pin);
+  const o=parsePaste(r.text);save();render();
+  const t=o.q+o.r+o.s;m.className="msg"+(t?"":" err");
+  m.textContent=t?`질문 ${o.q}개, 질문 폭풍 목록 ${o.s}개를 넣었어요.`:(r.text.trim()?"새로 넣을 기록이 없어요(이미 들어 있어요).":"서버에 아직 기록이 없어요.")};
 let clearArmed=false;
 $("clearBtn").onclick=()=>{if(!clearArmed){clearArmed=true;$("clearBtn").textContent="한 번 더 누르면 지워요";setTimeout(()=>{clearArmed=false;$("clearBtn").textContent="붙여 넣은 기록 지우기"},3000);return}
   R.pasted=[];R.storms={};save();clearArmed=false;$("clearBtn").textContent="붙여 넣은 기록 지우기";flash("붙여 넣은 기록을 지웠어요.");render()};

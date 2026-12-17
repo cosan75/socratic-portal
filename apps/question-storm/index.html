@@ -71,6 +71,7 @@ ol.list li::before{content:counter(q);font-variant-numeric:tabular-nums;color:va
   <header>
     <div><span class="eyebrow">1차시 · 질문 쏟아내기 (QFT)</span><h1>질문 폭풍</h1></div>
     <div class="row" style="width:min(100%,260px)"><label for="name" class="note">내 이름</label><input type="text" id="name" maxlength="12" style="flex:1"></div>
+    <p class="note" id="bridgeNote" hidden aria-live="polite"></p>
   </header>
 
   <section class="focus">
@@ -119,6 +120,7 @@ ol.list li::before{content:counter(q);font-variant-numeric:tabular-nums;color:va
   </div>
 </div>
 
+<script src="../../bridge.js"></script>
 <script>
 const KEY="question-storm-v1";
 const SAMPLE=["착한 거짓말은 누가 정할까?","착한 거짓말을 들으면 기분이 좋을까?","거짓말은 다 나쁜 거야?","엄마도 착한 거짓말을 할까?","착한 거짓말이 들키면 어떻게 될까?","거짓말을 안 하는 사람이 있을까?"];
@@ -137,7 +139,7 @@ function render(){
     :`<li style="grid-template-columns:1fr" class="note">아직 질문이 없어요. 왼쪽에 쓰고 Enter를 누르세요.</li>`;
   $("list").querySelectorAll(".tag").forEach(b=>b.onclick=()=>{
     const el=$("list").querySelector(`.qt[data-i="${b.dataset.i}"]`);el.contentEditable="true";el.focus();
-    el.onblur=()=>{el.contentEditable="false";const v=el.textContent.trim();if(v&&!S.example){S.qs[+el.dataset.i].t=v;save()}render()};
+    el.onblur=()=>{el.contentEditable="false";const v=el.textContent.trim();if(v&&!S.example){S.qs[+el.dataset.i].t=v;delete S.qs[+el.dataset.i].sent;save();sendPending()}render()};
     el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};
   });
   $("out").textContent=`이름: ${S.name||"이름없음"}\n초점: ${S.focus}\n`+S.qs.map((q,i)=>`${i+1}. ${q.t}`).join("\n");
@@ -147,11 +149,29 @@ function add(){
   if(S.example){S={name:S.name,focus:S.focus,qs:[],started:true}}
   S.started=true;S.qs.push({t:v});$("q").value="";
   $("hint").textContent=isQ(v)?"":"방금 쓴 건 문장이에요. 나중에 '문장 → 질문으로'를 눌러 바꿔요. 지금은 계속 쏟아내요!";
-  save();render();$("list").scrollTop=$("list").scrollHeight;
+  save();render();$("list").scrollTop=$("list").scrollHeight;sendPending();
 }
 $("q").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add()}};
 $("newBtn").onclick=()=>{S={name:S.name,focus:S.focus,qs:[],started:true};$("hint").textContent="";save();render();$("q").focus()};
 $("name").value=S.name;$("name").oninput=()=>{S.name=$("name").value.trim();save();render()};
+$("name").onchange=()=>sendPending();
+/* 학내 판: 선생님 서버(브리지)에 질문 보내기. GitHub 판에서는 BR.ready가 false라 아무것도 안 함 */
+const BR=window.SocraticBridge;let sending=false,again=false;
+async function sendPending(){
+  if(!BR)return;if(sending){again=true;return}
+  if(!(await BR.ready))return;
+  const note=$("bridgeNote");note.hidden=false;
+  if(S.example){note.textContent="선생님 서버에 연결됨 · 내 질문을 쓰면 바로 보내요.";return}
+  if(!S.name){note.textContent="선생님 서버에 연결됨 · 이름을 '1모둠-민수'처럼 쓰면 질문이 선생님께 가요.";return}
+  sending=true;let fail=0;
+  for(const q of S.qs){if(q.sent===S.name)continue;
+    if(await BR.send({lesson:1,student:S.name,text:q.t}))q.sent=S.name;else fail++}
+  sending=false;save();
+  const n=S.qs.filter(q=>q.sent===S.name).length;
+  note.textContent=fail?`선생님께 ${n}개 보냄 · ${fail}개는 연결이 안 돼서 다음 질문 때 다시 보내요.`:`선생님께 ${n}개 보냄`;
+  if(again){again=false;sendPending()}
+}
+sendPending();
 $("qfocus").value=S.focus;$("qfocus").oninput=()=>{S.focus=$("qfocus").value;save();render()};
 
 // 타이머: 생각 1분 → 쏟아내기 5분
