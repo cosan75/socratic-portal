@@ -327,10 +327,13 @@ function collect(){
   const vo=ls("question-vote-v1");
   if(vo&&!vo.example&&vo.cards){vo.cards.forEach(c=>(c.from||[]).forEach(f=>{const s=S[clean(f)];if(s){s.votes++;src.vote++}}))}
   // 붙여 넣은 기록
-  R.pasted.forEach(p=>{if(p.kind==="q"){addQ(p.name,p.type,p.q,p.app||"paste",p.trail);src.paste++}
+  const byApp={};   // 붙여 넣은(게임·서버) 질문도 차시 상태에 세기: 2·3·5차시는 학생 수
+  R.pasted.forEach(p=>{if(p.kind==="q"){addQ(p.name,p.type,p.q,p.app||"paste",p.trail);src.paste++;
+      if(["sort","coach","athens"].includes(p.app)&&clean(p.name))(byApp[p.app]||(byApp[p.app]=new Set())).add(clean(p.name))}
     else if(p.kind==="r"){const s=stu(p.name);if(s&&!s.reflect.includes(p.text))s.reflect.push(p.text)}
     else if(p.kind==="v"){const s=stu(p.name);if(s){s.voted++;src.vote++}}
     else if(p.kind==="f"){addQ(p.name,p.type,p.q,"ws");const s=stu(p.name);if(s&&!s.ws){s.ws={prompt:p.q,rung:p.rung,parts:null};src.ws++}}});
+  Object.entries(byApp).forEach(([k,set])=>{src[k]+=set.size});
   Object.entries(R.storms).forEach(([n,c])=>{const s=stu(n);if(s){s.storm=Math.max(s.storm,c);src.storm++}});
   // 점검지
   ["pre","post"].forEach(ph=>Object.entries(R.checks[ph]).forEach(([n,a])=>{const s=stu(n);if(s)s.check[ph]=a}));
