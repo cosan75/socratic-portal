@@ -121,7 +121,7 @@ function steps(){
  if(S.net==="ap")a.push(["net-ap","파이 와이파이를 정합니다",ul(["「파이가 와이파이 내보내기」에서 이름과 비밀번호를 정합니다.","휴대폰을 새 와이파이에 붙이고 1단계 주소를 다시 엽니다."])]);
  if(game)a.push(["pw","게임 비밀번호를 바꿉니다",go(`http://${host()}:8092/class/#password`,"비밀번호 바꾸기")]);
  const g=S.dev.filter(d=>d!=="ipad").map(d=>DEV[d]).join("·");
- a.push(["dev","학생 기기 한 대로 들어가 봅니다",(game?`<p><b>${g}</b>: Luanti의 「Join Game」</p>`+ul([`주소 <b>${esc(host())}</b> · 포트 <b>30000</b>`,"학생 계정(s01 등)과 비밀번호"]):"")+(S.dev.includes("ipad")?"<p><b>아이패드</b>: 브라우저</p><p>"+link("/apps/question-storm/")+"</p>":"")]);
+ a.push(["dev","학생 기기 한 대로 들어가 봅니다",(game?`<p><b>${g}</b>: Luanti의 「Join Game」</p>`+`<p>주소 <b>${esc(host())}</b> · 포트 <b>30000</b> · 학생 계정(s01 등)과 비밀번호</p>`:"")+(S.dev.includes("ipad")?"<p><b>아이패드</b>: 브라우저</p><p>"+link("/apps/question-storm/")+"</p>":"")]);
  a.push(["report","보낸 질문을 확인합니다",go(`http://${host()}:8092/apps/question-report/`)+"<p>「자료 넣기」에서 스티커의 교사 PIN을 넣고 「불러오기」를 누릅니다.</p>"]);
  a.push(["class","첫 수업을 엽니다",(game?go(`http://${host()}:8092/class/`,"수업 버튼 열기"):"<p>학생에게 질문 폭풍 주소를 알려 줍니다.</p>")+`<p>파이를 끌 때는 <a href="${esc(`http://${host()}:8093/`)}">설정 화면</a>에서 「파이 끄기」를 누릅니다.</p>`]);
  return a;
