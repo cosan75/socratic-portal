@@ -65,7 +65,6 @@ footer{font-size:15px;color:var(--mute)}
 <fieldset><legend>어떤 파이인가요?</legend><div class="ch" id="model"></div></fieldset>
 <fieldset><legend>파이를 무엇으로 연결하나요?</legend><div class="ch" id="net"></div></fieldset>
 <fieldset><legend>학생은 무엇을 쓰나요? (여러 개 가능)</legend><div class="ch" id="dev"></div></fieldset>
-<label for="addr"><b>파이 주소</b></label><br><input id="addr" value="hub5.local" autocomplete="off" autocapitalize="off" spellcheck="false">
 </section>
 <section class="w">
 <h2>받은 날 하는 일</h2>
@@ -94,12 +93,16 @@ const DEVINFO={
  win:["Luanti를 깔면 됨","됨","공식 사이트의 64비트 설치 프로그램"],
  and:["Luanti 앱을 깔면 됨","됨","Play 스토어의 Luanti"],
  ipad:["안 됨 (공식 앱 없음)","됨","없음"]};
-let S={model:"5",net:"router",dev:["cb"],addr:"hub5.local",done:[]};
+let S={model:"5",net:"router",dev:["cb"],done:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+// 설정 화면에서 넘어오면(?net=) 앞 단계는 끝난 것
+const from=new URLSearchParams(location.search).get("net");
+if(NETS.pro[from]){S.net=from;if(from==="ap")S.model="pro";S.done=["power","net-"+from]}
 if(!MODEL[S.model])S.model="5";if(!NETS[S.model][S.net])S.net="router";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const host=()=>S.addr.trim().replace(/^https?:\/\//,"").replace(/[:/].*$/,"")||"hub5.local";
+// 파이가 보여 주는 안내면 지금 주소가 곧 파이 주소
+const host=()=>location.protocol==="http:"?location.hostname:S.net==="ap"?AP:"hub5.local";
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const link=p=>{const u=`http://${host()}:8092${p}`;return `<a href="${esc(u)}">${esc(u)}</a>`};
 const go=(u,t=u)=>`<a class="go" href="${esc(u)}">${esc(t)}</a>`;
@@ -108,7 +111,7 @@ function steps(){
  a.push(["power","휴대폰으로 파이에 접속합니다",wired
   ?`<p>파이를 ${S.net==="router"?"공유기":"교실 랜선"}에 꽂고, 휴대폰을 ${S.net==="router"?"그 공유기":"교실"} 와이파이에 붙입니다.</p>`+go(`http://${host()}:8093/`)
   :`<p>휴대폰 와이파이: <b>SocraticPi-Setup</b> (비밀번호는 기기 스티커)</p>`+go(`http://${AP}:8093/`)]);
- if(S.net==="wifi")a.push(["net-wifi","교실 와이파이를 고릅니다","<p>휴대폰을 교실 와이파이로 바꾸고 엽니다.</p>"+go(`http://${host()}:8093/`)]);
+ if(S.net==="wifi")a.push(["net-wifi","교실 와이파이를 고릅니다","<p>고른 뒤 휴대폰도 교실 와이파이로 바꾸면, 파이의 새 주소로 저절로 넘어갑니다.</p>"]);
  if(S.net==="ap")a.push(["net-ap","파이 와이파이를 정합니다",ul(["「파이가 와이파이 내보내기」에서 이름과 비밀번호를 정합니다.","휴대폰을 새 와이파이에 붙이고 1단계 주소를 다시 엽니다."])]);
  if(game)a.push(["pw","게임 비밀번호를 바꿉니다",go(`http://${host()}:8092/class/#password`,"비밀번호 바꾸기")]);
  const g=S.dev.filter(d=>d!=="ipad").map(d=>DEV[d]).join("·");
@@ -128,20 +131,18 @@ function body(){
  $("devs").innerHTML=Object.keys(DEV).map(k=>`<tr><td>${DEV[k]}</td>${DEVINFO[k].map((x,i)=>`<td data-l="${["게임 광장","브라우저 활동","준비"][i]}">${x}</td>`).join("")}</tr>`).join("");
 }
 $("help").innerHTML=[
- ["휴대폰 접속 주소가 안 열려요","SocraticPi-Setup은 랜선을 뽑고 켠 뒤 2~3분 지나야 나옵니다. 비밀번호는 스티커의 설정 코드(대문자)입니다. 붙었는데 안 열리면 모바일 데이터를 끕니다. 설정은 켠 뒤 30분 동안만 되니 껐다 켜고 다시 엽니다. 기본형에서 SocraticPi-Setup이 끝내 안 보이면 공유기에 랜선으로 꽂고 합니다."],
+ ["휴대폰 접속 주소가 안 열려요","SocraticPi-Setup은 랜선을 뽑고 켠 뒤 2~3분 지나야 나옵니다. 비밀번호는 스티커의 설정 코드(대문자)입니다. 붙었는데 안 열리면 모바일 데이터를 끕니다. 설정은 켠 뒤 30분 동안만 되니 껐다 켜고 다시 엽니다. 기본형에서 SocraticPi-Setup이 끝내 안 보이면 공유기에 랜선으로 꽂고 합니다. 공유기에 꽂았는데 hub5.local이 안 열리면 공유기에 나온 파이의 IP로 엽니다. 예: http://192.168.0.10:8093/"],
  ["스티커가 없어요","HDMI 모니터와 키보드를 꽂고 <code>sudo cat /etc/socratic/setup-code</code>를 칩니다. 없다고 나오면 휴대폰 설정이 깔리지 않은 기기이니 건네준 사람에게 알립니다."],
- ["학생 기기에서 안 열려요","파이와 같은 와이파이인지 봅니다. hub5.local이 안 되면 설정 화면에 나온 숫자 주소를 위의 「파이 주소」에 적습니다. 그래도 안 되면 전용 공유기로 바꿉니다."],
+ ["학생 기기에서 안 열려요","파이와 같은 와이파이인지 봅니다. hub5.local이 안 되면 설정 화면에 나온 숫자 주소로 엽니다. 그래도 안 되면 전용 공유기로 바꿉니다."],
  ["자꾸 끊겨요","모둠별로 나눠 들어갑니다. 학급 전체가 할 때는 전용 공유기에 랜선으로 꽂습니다."],
  ["보낸 질문이 리포트에 없어요","「수업 버튼」 맨 위에 못 보낸 질문 수가 나옵니다. 잠시 뒤 저절로 다시 보냅니다."],
  ["전에 쓰던 학생 기록이 보여요","쓰지 말고 건네준 사람에게 알립니다."],
  ["전원과 카드","기본형은 5V 4A 어댑터를 「PWR IN」에 꽂습니다. 5 Pro는 5 Pro용 어댑터와 카드를 따로 씁니다."],
  ["아직 실물로 시험하지 않은 것","휴대폰 설정 화면, 수업 버튼, 5 Pro 전체, 다른 교실의 와이파이·공유기·랜선, 학생 기기 여러 대로 접속하기입니다. PC에서 가짜 파이로만 확인했습니다."]
 ].map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
-$("addr").value=S.addr;draw();
-$("addr").oninput=e=>{S.addr=e.target.value;save();body()};
-const setNet=n=>{const a=S.addr.trim();S.net=n;if(n==="ap")S.addr=AP;else if(a===AP)S.addr="hub5.local";$("addr").value=S.addr};
-$("net").onchange=e=>{setNet(e.target.value);save();body()};
-$("model").onchange=e=>{S.model=e.target.value;setNet(S.model==="pro"?"ap":S.net==="ap"?"router":S.net);S.done=[];save();draw();$("model-"+S.model).focus()};
+draw();
+$("net").onchange=e=>{S.net=e.target.value;save();body()};
+$("model").onchange=e=>{S.model=e.target.value;S.net=S.model==="pro"?"ap":S.net==="ap"?"router":S.net;S.done=[];save();draw();$("model-"+S.model).focus()};
 $("dev").onchange=()=>{const v=[...$("dev").querySelectorAll(":checked")].map(x=>x.value);if(!v.length){draw();return}S.dev=v;save();body()};
 $("steps").onchange=e=>{const v=e.target.value;S.done=e.target.checked?[...S.done,v]:S.done.filter(x=>x!==v);save();e.target.closest("li").classList.toggle("done",e.target.checked)};
 let t='<path d="M560 14L1010 92H110Z" fill="#fff"/><path d="M560 34L880 86H240Z" fill="#d5e6f3"/><path d="M110 92H1010V116H110Z" fill="#fff"/><path d="M110 110H1010V118H110Z" fill="#b8cfe0"/>';
