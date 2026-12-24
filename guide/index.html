@@ -19,9 +19,8 @@ p{margin:0 0 10px;max-width:68ch}a{color:var(--blue)}
 .w.pick{padding-inline:max(16px,calc((100vw - 1160px)/2),2vw)}
 /* 그림은 작게 가운데, 풀밭은 화면 끝까지 */
 .top{--art:min(620px,92vw);--g:calc(var(--art)*44/1120);background:linear-gradient(#7cc772 0 25%,#5fae57 25%) 0 100%/100% var(--g) no-repeat,var(--sky);padding-top:26px;padding-bottom:0;text-align:center}
-.top p{font-size:18px;margin:8px auto 0}
-.top svg{display:block;width:var(--art);height:auto;margin:2px auto 0}
-.top svg text{font-size:25px}
+.top svg{display:block;width:var(--art);height:auto;margin:14px auto 0}
+.top svg text{font-size:25px}.top svg .sign{font-size:34px;stroke:none}
 .band{background:var(--band)}
 .pick h2{text-align:center}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 30px}
@@ -44,16 +43,16 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.two ul{padding-left:20px;margin:6px 0}.two li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 footer{font-size:15px;color:var(--mute)}
-@media(max-width:700px){.row{display:grid;justify-content:stretch}.pick h2{text-align:left}.top svg text{font-size:36px}.two{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute);font-weight:600}}
+@media(max-width:700px){.row{display:grid;justify-content:stretch}.pick h2{text-align:left}.top svg text{font-size:36px}.top svg .sign{font-size:42px}.two{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute);font-weight:600}}
 .top svg text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <header class="w top">
 <h1>소크라테스 파이 첫 설치</h1>
-<p>교사 휴대폰으로 설정합니다.</p>
-<svg viewBox="0 0 1120 360" role="img" aria-label="파이가 공유기 와이파이에 연결되고, 크롬북과 노트북과 패드가 같은 공유기로 파이에 들어가는 그림" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif" font-weight="700" font-size="20" fill="#12243b" text-anchor="middle">
+<svg viewBox="0 -52 1120 412" role="img" aria-label="교사 휴대폰으로 설정합니다. 파이가 공유기 와이파이에 연결되고, 크롬북과 노트북과 패드가 같은 공유기로 파이에 들어가는 그림" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif" font-weight="700" font-size="20" fill="#12243b" text-anchor="middle">
 <g id="temple"></g>
+<path d="M372 10H384V50H372ZM736 10H748V50H736Z" fill="#b8cfe0"/><rect x="290" y="-48" width="540" height="64" rx="8" fill="#fff" stroke="#12243b" stroke-width="4"/><text class="sign" x="560" y="-4">교사 휴대폰으로 설정합니다.</text>
 <path d="M0 316H1120V360H0Z" fill="#5fae57"/><path d="M0 316H1120V326H0Z" fill="#7cc772"/>
 <g fill="none" stroke="#12243b" stroke-width="5"><path d="M590 232C650 150 700 150 742 212M590 236C700 110 830 110 884 212M590 240C740 70 950 70 1020 206" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M336 240C372 176 430 176 470 236" stroke-dasharray="3 11" stroke-linecap="round"/></g>
 <g><path d="M130 226H330V300H130Z" fill="#e8772e"/><path d="M130 286H330V300H130Z" fill="#b9531a"/><path d="M196 240H246V274H196Z" fill="#2b2f36"/><path d="M146 240H182V258H146ZM262 238H282V276H262ZM292 238H312V276H292Z" fill="#dfe6ec"/><text x="230" y="212">소크라테스 파이</text></g>
