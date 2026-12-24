@@ -207,6 +207,16 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(
 
   <!-- 자료 넣기 -->
   <section id="tab-in" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="panel" id="srvPanel" hidden>
+      <h2>선생님 서버에서 불러오기</h2>
+      <p class="note">학내 서버(파이4)에 모인 기록을 가져옵니다. 게임(Luanti) 정거장과 웹 앱에서 낸 질문이 함께 들어와요. 같은 기록은 한 번만 들어가요.</p>
+      <div class="row">
+        <label class="note" for="srvSrc">출처</label><select id="srvSrc"><option value="">전체</option><option value="luanti">게임</option><option value="web">웹</option></select>
+        <label class="note" for="srvLesson">차시</label><select id="srvLesson"><option value="">전체</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+        <label class="note" for="srvPin">교사 PIN</label><input type="password" id="srvPin" inputmode="numeric" autocomplete="off" style="width:8em">
+        <button class="btn primary" id="srvBtn">불러오기</button><span class="msg" id="srvMsg" aria-live="polite"></span>
+      </div>
+    </div>
     <div class="grid2">
       <div class="panel">
         <h2>학생 기록 붙여 넣기</h2>
@@ -223,7 +233,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(
 이름: 건우
 초점: 거짓말은 나쁘다 …
 1. 착한 거짓말은 누가 정할까?
-   ← 질문 폭풍(1) 목록</div>
+   ← 질문 폭풍(1) 목록
+⟦투표⟧ 이름 | 투표한 질문
+   ← 질문 투표(4), 게임에서 낸 표
+⟦최종⟧ 이름 | 유형 | 최종 질문 | 층
+   ← 질문 만들기(7), 게임에서 낸 최종 질문</div>
         <p class="note">투표판(4)·서클 보드(6)·워크시트(7)는 이 기기에서 쓴 기록을 자동으로 읽습니다. 학생 이름은 서클 보드의 명단과 같게 써야 한 사람으로 합쳐집니다.</p>
       </div>
     </div>
@@ -267,6 +281,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(
 </div>
 <div class="tip" id="tip"></div>
 
+<script src="../../bridge.js"></script>
 <script>
 const TYPES=[
  {k:"clar",e:"🔍",n:"명료화",lv:1},{k:"evid",e:"📎",n:"이유·증거",lv:2},{k:"assm",e:"🧱",n:"가정",lv:2},
@@ -286,7 +301,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
 /* ---------- 자료 모으기 ---------- */
 function collect(){
   const S={};const seen=new Set();const src={storm:0,sort:0,coach:0,vote:0,athens:0,circle:0,ws:0,paste:0};
-  const stu=n=>{n=clean(n);if(!n||n==="이름없음")return null;return S[n]||(S[n]={name:n,qs:[],storm:0,circle:0,circleTypes:new Set(),conf:{},check:{},reflect:[],votes:0,ws:null,trails:[]})};
+  const stu=n=>{n=clean(n);if(!n||n==="이름없음")return null;return S[n]||(S[n]={name:n,qs:[],storm:0,circle:0,circleTypes:new Set(),conf:{},check:{},reflect:[],votes:0,voted:0,ws:null,trails:[]})};
   const addQ=(n,type,q,from,trail)=>{const s=stu(n);if(!s||!T[type])return;const key=n+"|"+q;if(seen.has(key))return;seen.add(key);
     s.qs.push({type,q:clean(q),from});if(trail&&trail.length>1)s.trails.push(trail.filter(k=>T[k]))};
   // 1 질문 폭풍 (이 기기)
@@ -312,8 +327,13 @@ function collect(){
   const vo=ls("question-vote-v1");
   if(vo&&!vo.example&&vo.cards){vo.cards.forEach(c=>(c.from||[]).forEach(f=>{const s=S[clean(f)];if(s){s.votes++;src.vote++}}))}
   // 붙여 넣은 기록
-  R.pasted.forEach(p=>{if(p.kind==="q"){addQ(p.name,p.type,p.q,p.app||"paste",p.trail);src.paste++}
-    else if(p.kind==="r"){const s=stu(p.name);if(s&&!s.reflect.includes(p.text))s.reflect.push(p.text)}});
+  const byApp={};   // 붙여 넣은(게임·서버) 질문도 차시 상태에 세기: 2·3·5차시는 학생 수
+  R.pasted.forEach(p=>{if(p.kind==="q"){addQ(p.name,p.type,p.q,p.app||"paste",p.trail);src.paste++;
+      if(["sort","coach","athens"].includes(p.app)&&clean(p.name))(byApp[p.app]||(byApp[p.app]=new Set())).add(clean(p.name))}
+    else if(p.kind==="r"){const s=stu(p.name);if(s&&!s.reflect.includes(p.text))s.reflect.push(p.text)}
+    else if(p.kind==="v"){const s=stu(p.name);if(s){s.voted++;src.vote++}}
+    else if(p.kind==="f"){addQ(p.name,p.type,p.q,"ws");const s=stu(p.name);if(s&&!s.ws){s.ws={prompt:p.q,rung:p.rung,parts:null};src.ws++}}});
+  Object.entries(byApp).forEach(([k,set])=>{src[k]+=set.size});
   Object.entries(R.storms).forEach(([n,c])=>{const s=stu(n);if(s){s.storm=Math.max(s.storm,c);src.storm++}});
   // 점검지
   ["pre","post"].forEach(ph=>Object.entries(R.checks[ph]).forEach(([n,a])=>{const s=stu(n);if(s)s.check[ph]=a}));
@@ -446,7 +466,7 @@ function drawRx(){
   $("rx").innerHTML=L.map(t=>`<li>${esc(t)}</li>`).join("");
 }
 function drawStatus(){
-  const rows=[[1,"질문 폭풍","storm","명"],[2,"질문 분류 카드","sort","명"],[3,"질문 사다리 코치","coach","명"],[4,"질문 투표판","vote","개 질문 출처"],[5,"아테네 시민 챌린지","athens","명"],[6,"소크라테스 서클 보드","circle","개 질문"],[7,"질문 만들기 워크시트","ws","명"]];
+  const rows=[[1,"질문 폭풍","storm","명"],[2,"질문 분류 카드","sort","명"],[3,"질문 사다리 코치","coach","명"],[4,"질문 투표판","vote","건"],[5,"아테네 시민 챌린지","athens","명"],[6,"소크라테스 서클 보드","circle","개 질문"],[7,"질문 만들기 워크시트","ws","명"]];
   $("status").innerHTML=rows.map(([n,t,k,u])=>`<div class="st"><span class="n">${n}</span><span>${t}</span><span class="pill ${DATA.src[k]?"ok":""}">${DATA.src[k]?`${DATA.src[k]}${u}`:"기록 없음"}</span></div>`).join("");
 }
 function dumbbell(rows,min,max,ticks){
@@ -515,8 +535,9 @@ function detail(x){
   return `<div class="dcard"><div style="display:flex;flex-direction:column;gap:10px;min-width:0">
       <h3>질문 기록</h3>${qs}
       ${s.storm?`<p class="note">질문 폭풍 ${s.storm}개 · 서클 질문 ${s.circle}개${s.votes?` · 투표판에 낸 질문 ${s.votes}개`:""}</p>`:""}
+      ${s.voted?`<p class="note">질문 투표 ${s.voted}번 참여</p>`:""}
       ${s.reflect.length?`<div><h3>성찰</h3>${s.reflect.map(r=>`<p style="font-size:.88rem">“${esc(r)}”</p>`).join("")}</div>`:""}
-      ${s.ws?`<div><h3>서·논술형 문항 (7차시)</h3><p style="font-size:.88rem">${esc(s.ws.prompt)}</p><p class="note">워크시트 ${s.ws.parts}/4 요소 작성</p></div>`:""}
+      ${s.ws?`<div><h3>서·논술형 문항 (7차시)</h3><p style="font-size:.88rem">${esc(s.ws.prompt)}</p><p class="note">${s.ws.parts==null?`게임에서 낸 최종 질문${s.ws.rung?` · ${esc(s.ws.rung)}층`:""}`:`워크시트 ${s.ws.parts}/4 요소 작성`}</p></div>`:""}
     </div>
     <div class="fb" style="min-width:0">
       <h3>잘한 점</h3><ul class="good">${x.f.good.map(t=>`<li>${esc(t)}</li>`).join("")||"<li>기록이 쌓이면 보여요.</li>"}</ul>
@@ -537,7 +558,7 @@ function flash(t,err){const m=$("topMsg");m.textContent=t;m.className="msg"+(err
 
 /* ---------- 자료 넣기 ---------- */
 function parsePaste(text){
-  let added=0,last=null,storm=null;const out={q:0,r:0,s:0};
+  let added=0,last=null,storm=null;const out={q:0,r:0,s:0,v:0,f:0};
   const lines=text.split(/\r?\n/);
   const flushStorm=()=>{if(storm&&storm.n&&storm.c){R.storms[storm.n]=Math.max(R.storms[storm.n]||0,storm.c);out.s++}storm=null};
   lines.forEach(L=>{const l=L.trim();if(!l)return;
@@ -546,6 +567,15 @@ function parsePaste(text){
       const rec={kind:"q",name:clean(n),type:type.trim(),q:clean(q),trail:trail.split(">").filter(k=>T[k]),app:app||"paste"};
       if(!R.pasted.some(p=>p.kind==="q"&&p.name===rec.name&&p.q===rec.q)){R.pasted.push(rec);out.q++}
       last=rec.name;return}
+    m=l.match(/^⟦투표⟧\s*([^|]+)\|(.+)$/);
+    if(m){flushStorm();const rec={kind:"v",name:clean(m[1]),q:clean(m[2])};
+      if(rec.name&&rec.q&&!R.pasted.some(p=>p.kind==="v"&&p.name===rec.name&&p.q===rec.q)){R.pasted.push(rec);out.v++}
+      last=null;return}
+    m=l.match(/^⟦최종⟧\s*([^|]+)\|\s*(\w+)\s*\|([^|]+)(?:\|\s*(\d*)\s*)?$/);
+    if(m){flushStorm();const [,n,type,q,rung]=m;if(!T[type.trim()])return;
+      const rec={kind:"f",name:clean(n),type:type.trim(),q:clean(q),rung:rung?Number(rung):null};
+      if(!R.pasted.some(p=>p.kind==="f"&&p.name===rec.name&&p.q===rec.q)){R.pasted.push(rec);out.f++}
+      last=null;return}
     m=l.match(/^성찰\s*:\s*(.+)$/);
     if(m&&last){const rec={kind:"r",name:last,text:clean(m[1])};if(!R.pasted.some(p=>p.kind==="r"&&p.name===last&&p.text===rec.text)){R.pasted.push(rec);out.r++}return}
     m=l.match(/^이름\s*:\s*(.+)$/);if(m){flushStorm();storm={n:clean(m[1]),c:0};last=null;return}
@@ -554,10 +584,25 @@ function parsePaste(text){
   });
   flushStorm();return out;
 }
+function inSummary(o){return [["질문",o.q],["성찰",o.r],["질문 폭풍 목록",o.s],["투표",o.v],["최종 질문",o.f]].filter(x=>x[1]).map(([n,c])=>`${n} ${c}개`).join(", ")}
 $("importBtn").onclick=()=>{const o=parsePaste($("paste").value);save();
-  const t=o.q+o.r+o.s;$("inMsg").className="msg"+(t?"":" err");
-  $("inMsg").textContent=t?`질문 ${o.q}개, 성찰 ${o.r}개, 질문 폭풍 목록 ${o.s}개를 넣었어요.`:"읽을 수 있는 기록이 없어요. 형식을 확인해 주세요.";
+  const t=o.q+o.r+o.s+o.v+o.f;$("inMsg").className="msg"+(t?"":" err");
+  $("inMsg").textContent=t?`${inSummary(o)}를 넣었어요.`:"읽을 수 있는 기록이 없어요. 형식을 확인해 주세요.";
   if(t)$("paste").value="";render()};
+/* 학내 판: 선생님 서버(브리지)에서 불러오기 — GitHub 판에서는 패널이 숨은 채로 남음 */
+if(window.SocraticBridge)SocraticBridge.ready.then(on=>{if(!on)return;$("srvPanel").hidden=false;
+  $("srvPin").value=sessionStorage.getItem("socratic-pin")||""});
+$("srvBtn").onclick=async()=>{
+  const pin=$("srvPin").value.trim(),m=$("srvMsg");
+  if(!pin){m.className="msg err";m.textContent="교사 PIN을 넣어 주세요.";return}
+  const q=new URLSearchParams();if($("srvSrc").value)q.set("source",$("srvSrc").value);if($("srvLesson").value)q.set("lesson",$("srvLesson").value);
+  m.className="msg";m.textContent="불러오는 중…";
+  const r=await SocraticBridge.getText("/api/answers.txt"+(q.toString()?"?"+q:""),pin);
+  if(!r.ok){m.className="msg err";m.textContent=r.status===401?"PIN이 맞지 않아요.":"서버에 연결되지 않아요.";return}
+  sessionStorage.setItem("socratic-pin",pin);
+  const o=parsePaste(r.text);save();render();
+  const t=o.q+o.r+o.s+o.v+o.f;m.className="msg"+(t?"":" err");
+  m.textContent=t?`${inSummary(o)}를 넣었어요.`:(r.text.trim()?"새로 넣을 기록이 없어요(이미 들어 있어요).":"서버에 아직 기록이 없어요.")};
 let clearArmed=false;
 $("clearBtn").onclick=()=>{if(!clearArmed){clearArmed=true;$("clearBtn").textContent="한 번 더 누르면 지워요";setTimeout(()=>{clearArmed=false;$("clearBtn").textContent="붙여 넣은 기록 지우기"},3000);return}
   R.pasted=[];R.storms={};save();clearArmed=false;$("clearBtn").textContent="붙여 넣은 기록 지우기";flash("붙여 넣은 기록을 지웠어요.");render()};
@@ -565,7 +610,7 @@ function drawSrcList(){
   const names=[...new Set(R.pasted.map(p=>p.name).concat(Object.keys(R.storms)))];
   const local=[["question-storm-v1","질문 폭풍"],["question-sort-v1","분류 카드"],["question-coach-v1","사다리 코치"],["question-vote-v1","투표판"],["athens-citizen-v1","아테네 시민"],["socratic-circle-v1","서클 보드"],["qmake-draft-v1","워크시트"]]
     .map(([k,n])=>{const v=ls(k);return [n,!!v&&!v.example&&!v.sample]});
-  $("srcList").innerHTML=`<div class="st"><span class="n">▤</span><span>붙여 넣은 기록: 질문 ${R.pasted.filter(p=>p.kind==="q").length}개 · 성찰 ${R.pasted.filter(p=>p.kind==="r").length}개 · 폭풍 목록 ${Object.keys(R.storms).length}개 · 학생 ${names.length}명</span><span class="pill ${R.pasted.length?"ok":""}">${R.pasted.length?"있음":"없음"}</span></div>`+
+  $("srcList").innerHTML=`<div class="st"><span class="n">▤</span><span>붙여 넣은 기록: 질문 ${R.pasted.filter(p=>p.kind==="q").length}개 · 성찰 ${R.pasted.filter(p=>p.kind==="r").length}개 · 폭풍 목록 ${Object.keys(R.storms).length}개 · 투표 ${R.pasted.filter(p=>p.kind==="v").length}개 · 최종 질문 ${R.pasted.filter(p=>p.kind==="f").length}개 · 학생 ${names.length}명</span><span class="pill ${R.pasted.length?"ok":""}">${R.pasted.length?"있음":"없음"}</span></div>`+
     `<div class="st"><span class="n">⌂</span><span>이 기기에서 쓴 앱 기록: ${local.filter(x=>x[1]).map(x=>x[0]).join(", ")||"없음"}</span><span class="pill ${local.some(x=>x[1])?"ok":""}">${local.filter(x=>x[1]).length}/7</span></div>`;
 }
 
