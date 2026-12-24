@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>소크라테스 파이 첫 설치</title>
-<meta name="claude:search" content="소크라테스 파이(오렌지파이5)를 처음 받은 교사가 전원 연결부터 첫 수업까지 따라 하는 설치 안내. 인터넷 연결 방법과 학생 기기(크롬북, 노트북, 패드)를 고르면 순서가 바뀌고, 파이 주소를 적으면 명령과 링크에 들어간다. 단계마다 시험해 본 것과 아직인 것을 밝힌다. 푸른 하늘과 흰 신전 그림의 설정 가이드, 체크리스트.">
+<meta name="claude:search" content="소크라테스 파이(오렌지파이5, 5 Pro)를 처음 받은 교사가 전원 연결부터 첫 수업까지 따라 하는 설치 안내. 기종, 인터넷 연결 방법과 학생 기기(크롬북, 노트북, 패드)를 고르면 순서가 바뀌고, 파이 주소를 적으면 명령과 링크에 들어간다. 단계마다 시험해 본 것과 아직인 것을 밝힌다. 푸른 하늘과 흰 신전 그림의 설정 가이드, 체크리스트.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="cosan75">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
@@ -49,7 +49,7 @@ footer{font-size:15px;color:var(--mute)}
 <body>
 <header class="w top">
 <h1>소크라테스 파이 첫 설치</h1>
-<p>상자를 받은 날, 새 교실의 인터넷에 붙이고 첫 질문이 선생님 리포트에 들어올 때까지 따라 합니다. 전용 공유기나 랜선을 쓰면 가장 쉽습니다.</p>
+<p>상자를 받은 날, 새 교실의 인터넷에 붙이고 첫 질문이 선생님 리포트에 들어올 때까지 따라 합니다. 5 Pro는 공유기 없이 파이가 직접 와이파이를 내보낼 수도 있습니다.</p>
 <svg viewBox="0 0 1120 360" role="img" aria-label="파이가 공유기에 연결되고, 크롬북과 노트북과 패드가 같은 공유기로 파이에 들어가는 그림" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif" font-weight="700" font-size="20" fill="#12243b" text-anchor="middle">
 <g id="temple"></g>
 <path d="M0 316H1120V360H0Z" fill="#5fae57"/><path d="M0 316H1120V326H0Z" fill="#7cc772"/>
@@ -64,7 +64,8 @@ footer{font-size:15px;color:var(--mute)}
 <main>
 <section class="w band" aria-label="우리 교실 고르기">
 <h2>우리 교실부터 고르세요</h2>
-<fieldset><legend>파이를 무엇으로 연결하나요?</legend><div class="ch" id="net"></div></fieldset>
+<fieldset><legend>어떤 파이인가요?</legend><div class="ch" id="model"></div></fieldset>
+<fieldset><legend>파이를 무엇으로 연결하나요?</legend><div class="ch" id="net"></div><p class="note" id="netNote" style="margin:8px 0 0"></p></fieldset>
 <fieldset><legend>학생은 무엇을 쓰나요? (여러 개 가능)</legend><div class="ch" id="dev"></div></fieldset>
 <label for="addr"><b>파이 주소</b></label><br><input id="addr" value="hub5.local" autocomplete="off" autocapitalize="off" spellcheck="false">
 <p class="note" style="margin-top:8px">3단계에서 확인한 주소를 적으면 아래 링크와 안내가 모두 바뀝니다. 적은 것과 체크 표시는 이 기기에만 남습니다.</p>
@@ -91,15 +92,19 @@ footer{font-size:15px;color:var(--mute)}
 <script>
 {
 const $=i=>document.getElementById(i),KEY="socratic-pi-setup-v1";
-const NET={router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"};
+const MODEL={5:"오렌지파이5 (기본형)",pro:"오렌지파이5 Pro"};
+const NETS={5:{router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"},pro:{ap:"파이 자체 와이파이",router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"}};
+const NOTE={ap:"공유기도 학교 인터넷도 필요 없습니다. 몇 대까지 버티는지 아직 재지 못했으니 한 모둠(4~6대)부터 해 봅니다.",router:"학급 전체가 게임을 할 때 권합니다.",lan:"학교 유선과 학생 와이파이가 이어져 있어야 합니다.",wifi:"교실마다 새로 잡아야 합니다."};
+const AP="10.42.0.1";
 const DEV={cb:"크롬북",win:"윈도 노트북",and:"안드로이드 패드",ipad:"아이패드"};
 const DEVINFO={
  cb:["Luanti 앱을 깔면 됨","됨","Play 스토어에서 Luanti를 찾습니다. 안 보이면 학교 크롬북 관리자에게 net.minetest.minetest 허용을 요청합니다."],
  win:["Luanti를 깔면 됨","됨","공식 사이트의 64비트 설치 프로그램을 깝니다. 학교 노트북은 설치 권한이 필요할 수 있습니다."],
  and:["Luanti 앱을 깔면 됨","됨","안드로이드 6 이상을 권합니다. 이름이 비슷한 다른 앱은 광고가 많을 수 있어 피합니다."],
  ipad:["안 됨 (공식 앱 없음)","됨","깔 것이 없습니다. 브라우저 주소만 알려 줍니다."]};
-let S={net:"router",dev:["cb"],addr:"hub5.local",done:[]};
+let S={model:"5",net:"router",dev:["cb"],addr:"hub5.local",done:[]};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!MODEL[S.model])S.model="5";if(!NETS[S.model][S.net])S.net="router";
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const host=()=>S.addr.trim().replace(/^https?:\/\//,"").replace(/[:/].*$/,"")||"hub5.local";
@@ -107,12 +112,15 @@ const cmd=c=>`<div class="cmd"><code>${esc(c)}</code><button type="button" data-
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const link=p=>{const u=`http://${host()}:8092${p}`;return `<a href="${esc(u)}">${esc(u)}</a>`};
 function steps(){
+ const pro=S.model==="pro";
  const game=S.dev.some(d=>d!=="ipad"),a=[];
- a.push(["power","전원과 화면을 꽂습니다",ul(["전원은 5V 4A 어댑터를 「PWR IN」 단자에 꽂습니다.",S.net==="wifi"?"HDMI 모니터와 USB 키보드가 <b>꼭 필요합니다.</b> 와이파이를 고르는 화면이 거기에만 나옵니다.":"처음 한 번은 HDMI 모니터와 USB 키보드가 필요합니다. 비밀번호를 바꿀 때 씁니다.","켜지는 데 1분쯤 기다립니다."]),"부팅은 실물에서 확인",1]);
+ a.push(["power","전원과 화면을 꽂습니다",ul([pro?"전원은 <b>5 Pro용으로 받은 어댑터</b>를 씁니다. 기본형 어댑터(5V 4A)를 같이 쓰지 말고 상자나 설명서의 규격을 봅니다.":"전원은 5V 4A 어댑터를 「PWR IN」 단자에 꽂습니다.",pro?"<b>기본형의 카드를 옮겨 꽂지 않습니다.</b> 두 기종은 켜지는 방식이 달라 5 Pro용 카드가 따로 있습니다. 안테나가 따로 들어 있으면 먼저 끼웁니다.":"",S.net==="wifi"||S.net==="ap"?"HDMI 모니터와 USB 키보드가 <b>꼭 필요합니다.</b> 와이파이를 정하는 화면이 거기에만 나옵니다.":"처음 한 번은 HDMI 모니터와 USB 키보드가 필요합니다. 비밀번호를 바꿀 때 씁니다.","켜지는 데 1분쯤 기다립니다."].filter(Boolean)),pro?"5 Pro는 아직 켜 보지 않음":"부팅은 실물에서 확인",pro?0:1]);
  a.push(S.net==="router"?["net-router","파이를 전용 공유기에 랜선으로 꽂습니다",ul(["공유기를 켜고 파이와 랜선으로 잇습니다. <b>파이에서 와이파이를 고를 일이 없어집니다.</b>","학생 기기는 이 공유기의 와이파이를 고릅니다.","학교 인터넷에 공유기를 꽂으려면 정보 담당 선생님께 먼저 물어봅니다. 학교 계정으로 로그인하는 크롬북은 인터넷이 필요할 수 있습니다."]),"이 연결 방식은 아직 안 해 봄",0]
  :S.net==="lan"?["net-lan","파이를 교실 랜선에 꽂습니다",ul(["벽의 랜선이나 교실 공유기의 빈자리에 꽂습니다.","<b>유선과 학생 와이파이가 서로 다른 망인 학교가 있습니다.</b> 3단계에서 학생 기기로 주소가 열리지 않으면 전용 공유기로 바꿉니다."]),"이 연결 방식은 아직 안 해 봄",0]
+ :S.net==="ap"?["net-ap","파이가 와이파이를 내보내게 합니다","<p>모니터에 나온 검은 화면에 아래를 칩니다. 새 와이파이 비밀번호(8자 이상)를 두 번 묻습니다. 칠 때 글자가 보이지 않는 것이 정상입니다.</p>"+cmd("sudo socratic-wifi on SocraticPi")+ul(["학생 기기의 와이파이 목록에서 <b>SocraticPi</b>를 고릅니다. 이름은 영어로 바꿔 쓸 수 있습니다.","파이 주소는 어느 교실에서나 <b>10.42.0.1</b>입니다. 껐다 켜도 같은 와이파이가 나오게 되어 있습니다.","이 와이파이에는 인터넷이 없습니다. 크롬북은 학교 인터넷에서 <b>로그인하고 Luanti를 깐 뒤에</b> 옮깁니다. 「인터넷 없음」이 떠도 그대로 연결해 둡니다.","그만 쓸 때는 <code>sudo socratic-wifi off</code>"]),"순서를 흉내 내 12가지 확인, 5 Pro에서는 아직",0]
+ :pro?["net-wifi","새 교실 와이파이를 잡습니다","<p>모니터에 나온 검은 화면에 아래를 치고, 목록에서 교실 와이파이를 고릅니다.</p>"+cmd("sudo socratic-wifi join")+ul(["고르고 나면 「Open:」 뒤에 이 교실의 파이 주소가 나옵니다. 3단계에 씁니다.","아이디로 로그인하거나 웹 페이지에서 동의해야 하는 와이파이는 안 될 수 있습니다. 위에서 「파이 자체 와이파이」를 고릅니다."]),"순서를 흉내 내 확인, 5 Pro에서는 아직",0]
  :["net-wifi","새 교실 와이파이를 잡습니다","<p>모니터에 나온 검은 화면에 아래를 치고 「Activate a connection」에서 교실 와이파이를 고릅니다.</p>"+cmd("sudo nmtui")+"<p>끊김을 줄이려면 절전을 끕니다. 따옴표 안을 고른 와이파이 이름으로 바꿉니다.</p>"+cmd('sudo nmcli con mod "와이파이 이름" 802-11-wireless.powersave 2')+ul(["아이디로 로그인하거나 웹 페이지에서 동의해야 하는 와이파이는 이 방법으로 안 될 수 있습니다. 전용 공유기를 씁니다.","USB 와이파이는 큰 자료를 놓친 적이 있습니다. 여러 명이 게임을 하면 랜선을 권합니다."]),"와이파이 연결은 실물에서 한 번 확인, 다른 교실에서는 아직",0]);
- a.push(["addr","파이 주소를 확인합니다","<p>학생 기기와 <b>같은 망에 있는</b> 기기의 브라우저에서 엽니다. 포털 첫 화면이 나오면 됩니다.</p><p>"+link("/")+"</p><p>안 열리면 파이 화면에서 숫자 주소를 보고, 위의 「파이 주소」 칸에 적습니다.</p>"+cmd("hostname -I")+ul(["교실이나 와이파이를 바꾸면 숫자 주소도 바뀝니다. 그때 다시 확인합니다."]),"다섯 가지 망의 주소로 접속 허용을 시험",1]);
+ a.push(["addr","파이 주소를 확인합니다","<p>학생 기기와 <b>같은 망에 있는</b> 기기의 브라우저에서 엽니다. 포털 첫 화면이 나오면 됩니다.</p><p>"+link("/")+"</p><p>안 열리면 파이 화면에서 숫자 주소를 보고, 위의 「파이 주소」 칸에 적습니다.</p>"+cmd("hostname -I")+ul([S.net==="ap"?"파이 자체 와이파이에서는 교실이 바뀌어도 주소가 그대로입니다.":"교실이나 와이파이를 바꾸면 숫자 주소도 바뀝니다. 그때 다시 확인합니다."]),"다섯 가지 망의 주소로 접속 허용을 시험",1]);
  a.push(["pin","교사 PIN을 새로 정합니다","<p>아래로 설정 파일을 열고 <code>TEACHER_PIN=</code> 뒤를 나만 아는 숫자로 바꿉니다. 6자리 이상을 권합니다. Ctrl+O, Enter로 저장하고 Ctrl+X로 나옵니다.</p>"+cmd('sudo nano "$(systemctl show -p WorkingDirectory --value socratic-bridge)/config.env"')+cmd("sudo systemctl restart socratic-bridge")+ul(["리포트를 열어 <b>전에 쓰던 학생의 기록이 없는지</b> 봅니다. 있으면 쓰지 말고 건네준 사람에게 알립니다."]),"새 PIN으로 열리고 틀린 PIN은 막히는 것을 확인. 위 명령은 실물에서 아직",0]);
  if(game)a.push(["pw","게임 비밀번호를 바꿉니다","<p>게임에 교사 계정으로 들어가 대화 창에 칩니다. 학생 계정마다 한 번씩 합니다.</p>"+cmd("/setpassword s01 새비밀번호")+ul(["교사 계정의 비밀번호도 바꿉니다.","비밀번호는 종이 카드로만 나눠 주고 사진이나 단체방에 올리지 않습니다."]),"실물에서 아직",0]);
  const g=S.dev.filter(d=>d!=="ipad").map(d=>DEV[d]).join("·");
@@ -122,11 +130,13 @@ function steps(){
  return a;
 }
 function draw(){
- $("net").innerHTML=Object.entries(NET).map(([k,v])=>`<label><input type="radio" name="net" id="net-${k}" value="${k}"${S.net===k?" checked":""}>${v}</label>`).join("");
+ $("model").innerHTML=Object.entries(MODEL).map(([k,v])=>`<label><input type="radio" name="model" id="model-${k}" value="${k}"${S.model===k?" checked":""}>${v}</label>`).join("");
+ $("net").innerHTML=Object.entries(NETS[S.model]).map(([k,v])=>`<label><input type="radio" name="net" id="net-${k}" value="${k}"${S.net===k?" checked":""}>${v}</label>`).join("");
  $("dev").innerHTML=Object.entries(DEV).map(([k,v])=>`<label><input type="checkbox" id="dev-${k}" value="${k}"${S.dev.includes(k)?" checked":""}>${v}</label>`).join("");
  body();
 }
 function body(){
+ $("netNote").textContent=NOTE[S.net];
  $("steps").innerHTML=steps().map(([id,t,h,n,ok],i)=>`<li class="st${S.done.includes(id)?" done":""}"><input type="checkbox" id="s-${id}" value="${id}" aria-label="${t} 끝냄"${S.done.includes(id)?" checked":""}><div><h3>${i+1}. ${t}</h3>${h}<span class="tag ${ok?"ok":"no"}">${ok?"시험함":"일부만 시험함"}: ${n}</span></div></li>`).join("");
  $("devs").innerHTML=Object.keys(DEV).map(k=>`<tr><td>${DEV[k]}</td>${DEVINFO[k].map((x,i)=>`<td data-l="${["게임 광장","브라우저 활동","준비"][i]}">${x}</td>`).join("")}</tr>`).join("");
 }
@@ -135,13 +145,16 @@ $("help").innerHTML=[
  ["「학내망에서만 쓸 수 있어요」가 나와요","파이가 다른 교실의 망에 맞춰져 있습니다. 4단계의 설정 파일에서 ALLOW_NETS 줄을 127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16 으로 바꾸고 다시 켭니다."],
  ["포털은 열리는데 게임만 안 들어가져요","포트가 30000인지 봅니다. 맞으면 학교 망이나 파이의 방화벽이 게임 포트(UDP 30000)를 막는 것일 수 있습니다."],
  ["질문을 보냈는데 리포트에 없어요","게임에서 /socrates status 로 못 보낸 질문 수를 봅니다. 숫자가 있으면 잠시 뒤 저절로 다시 보냅니다. 웹이라면 1차시 「질문 폭풍」인지, 이름을 적었는지 봅니다."],
- ["들어오다가 자꾸 끊겨요","한꺼번에 들어오지 말고 모둠별로 나눕니다. 파이를 와이파이로 쓰고 있으면 랜선으로 바꿉니다."]
+ ["파이 와이파이(SocraticPi)가 안 보이거나 연결이 안 돼요","5 Pro에서만 됩니다. 파이 화면에서 sudo socratic-wifi status 를 쳐서 ON인지 봅니다. ON인데 안 보이면 안테나를 확인하고 on 명령을 다시 칩니다. 그래도 안 되면 전용 공유기에 랜선으로 꽂습니다."],
+ ["들어오다가 자꾸 끊겨요","한꺼번에 들어오지 말고 모둠별로 나눕니다. 파이를 와이파이로 쓰고 있으면 전용 공유기나 랜선으로 바꿉니다."]
 ].map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
-$("did").innerHTML=["빈 폴더에 새로 설치하고 새 PIN으로 켜기","실제 Luanti 5.18 서버에서 보낸 질문이 저장됨","패드(820×1180) 크기 브라우저에서 질문 보내기, 노트북(1366×768) 화면 확인","게임과 웹의 질문을 교사 리포트로 불러오기, 틀린 PIN 막기","공유기·학교 무선망·휴대폰 핫스팟 주소 대역은 허용, 바깥 인터넷은 막음","학생 24명 흉내: 중간에 100초 끊겨도 질문 140개 모두 저장","실물 오렌지파이5: 부팅, 게임 서버 켜기, 교사 접속"].map(x=>`<li>${x}</li>`).join("");
-$("yet").innerHTML=["실물에서 이 안내를 처음부터 끝까지 따라 하기","다른 교실의 와이파이, 전용 공유기, 교실 랜선","학생 계정으로 게임에 들어가 질문 보내기","진짜 크롬북·노트북·패드 여러 대를 한꺼번에 연결하기","아이패드와 안드로이드에서 hub5.local 주소가 열리는지","전원을 껐다 켠 뒤 게임과 포털이 저절로 켜지는지","처음 받은 선생님이 혼자 해 보기"].map(x=>`<li>${x}</li>`).join("");
+$("did").innerHTML=["빈 폴더에 새로 설치하고 새 PIN으로 켜기","실제 Luanti 5.18 서버에서 보낸 질문이 저장됨","패드(820×1180) 크기 브라우저에서 질문 보내기, 노트북(1366×768) 화면 확인","게임과 웹의 질문을 교사 리포트로 불러오기, 틀린 PIN 막기","공유기·학교 무선망·휴대폰 핫스팟 주소 대역은 허용, 바깥 인터넷은 막음","학생 24명 흉내: 중간에 100초 끊겨도 질문 140개 모두 저장","실물 오렌지파이5 기본형: 부팅, 게임 서버 켜기, 교사 접속","5 Pro 와이파이 명령: 가짜 장치로 켜기·끄기·실패했을 때 되돌리기 12가지"].map(x=>`<li>${x}</li>`).join("");
+$("yet").innerHTML=["<b>오렌지파이5 Pro 실물은 전부 아직입니다</b>(부팅, 자체 와이파이, 몇 대까지 되는지)","실물에서 이 안내를 처음부터 끝까지 따라 하기","다른 교실의 와이파이, 전용 공유기, 교실 랜선","학생 계정으로 게임에 들어가 질문 보내기","진짜 크롬북·노트북·패드 여러 대를 한꺼번에 연결하기","아이패드와 안드로이드에서 hub5.local 주소가 열리는지","전원을 껐다 켠 뒤 게임과 포털이 저절로 켜지는지","처음 받은 선생님이 혼자 해 보기"].map(x=>`<li>${x}</li>`).join("");
 $("addr").value=S.addr;draw();
 $("addr").oninput=e=>{S.addr=e.target.value;save();body()};
-$("net").onchange=e=>{S.net=e.target.value;save();body()};
+const setNet=n=>{const a=S.addr.trim();S.net=n;if(n==="ap")S.addr=AP;else if(a===AP)S.addr="hub5.local";$("addr").value=S.addr};
+$("net").onchange=e=>{setNet(e.target.value);save();body()};
+$("model").onchange=e=>{S.model=e.target.value;setNet(S.model==="pro"?"ap":S.net==="ap"?"router":S.net);S.done=[];save();draw();$("model-"+S.model).focus()};
 $("dev").onchange=()=>{const v=[...$("dev").querySelectorAll(":checked")].map(x=>x.value);if(!v.length){draw();return}S.dev=v;save();body()};
 $("steps").onchange=e=>{const v=e.target.value;S.done=e.target.checked?[...S.done,v]:S.done.filter(x=>x!==v);save();e.target.closest("li").classList.toggle("done",e.target.checked)};
 $("steps").onclick=async e=>{const b=e.target.closest("button[data-c]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="복사됨"}catch(x){b.textContent="직접 복사"}setTimeout(()=>b.textContent="복사",1500)};
