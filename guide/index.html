@@ -15,18 +15,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex S
 h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}h3{font-size:19px;line-height:1.35;margin:0 0 4px}
 p{margin:0 0 10px;max-width:68ch}a{color:var(--blue)}
-.w{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1120px)/2),4vw)}
-.top{background:var(--sky);padding-bottom:0}
-.top p{font-size:18px;margin-top:12px}
-.top svg{display:block;width:100%;height:auto;margin-top:18px}
+.w{padding:clamp(26px,3vw,40px) max(16px,calc((100vw - 780px)/2),4vw)}
+.w.pick{padding-inline:max(16px,calc((100vw - 1160px)/2),2vw)}
+/* 그림은 작게 가운데, 풀밭은 화면 끝까지 */
+.top{--art:min(620px,92vw);--g:calc(var(--art)*44/1120);background:linear-gradient(#7cc772 0 25%,#5fae57 25%) 0 100%/100% var(--g) no-repeat,var(--sky);padding-top:26px;padding-bottom:0;text-align:center}
+.top p{font-size:18px;margin:8px auto 0}
+.top svg{display:block;width:var(--art);height:auto;margin:2px auto 0}
+.top svg text{font-size:25px}
 .band{background:var(--band)}
-fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;padding:0;margin-bottom:8px}
+.pick h2{text-align:center}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 30px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:8px}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
-.ch label{position:relative;display:flex;align-items:center;min-height:46px;padding:8px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+.ch label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 13px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600;font-size:15.5px}
 .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .ch label:has(:checked){background:var(--sun);border-color:#12243b;color:#12243b}
-.ch label:has(:focus-visible),button:focus-visible,summary:focus-visible,#addr:focus-visible,.st>input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#addr{font:600 17px "IBM Plex Sans KR",sans-serif;width:min(100%,320px);min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ch label:has(:focus-visible),button:focus-visible,summary:focus-visible,.st>input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .note{color:var(--mute);font-size:15px}
 #steps{list-style:none;margin:0;padding:0}
 .st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-top:1px solid var(--line)}
@@ -40,7 +44,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.two ul{padding-left:20px;margin:6px 0}.two li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 footer{font-size:15px;color:var(--mute)}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute);font-weight:600}}
+@media(max-width:700px){.row{display:grid;justify-content:stretch}.pick h2{text-align:left}.top svg text{font-size:36px}.two{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute);font-weight:600}}
 .top svg text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 </style>
 </head>
@@ -60,11 +64,13 @@ footer{font-size:15px;color:var(--mute)}
 </svg>
 </header>
 <main>
-<section class="w band" aria-label="우리 교실 고르기">
+<section class="w band pick" aria-label="우리 교실 고르기">
 <h2>우리 교실부터 고르세요</h2>
-<fieldset><legend>어떤 파이인가요?</legend><div class="ch" id="model"></div></fieldset>
+<div class="row">
+<fieldset><legend>오렌지파이5 기종</legend><div class="ch" id="model"></div></fieldset>
 <fieldset><legend>파이를 무엇으로 연결하나요?</legend><div class="ch" id="net"></div></fieldset>
-<fieldset><legend>학생은 무엇을 쓰나요? (여러 개 가능)</legend><div class="ch" id="dev"></div></fieldset>
+<fieldset><legend>학생은 무엇을 쓰나요? (여러 개)</legend><div class="ch" id="dev"></div></fieldset>
+</div>
 </section>
 <section class="w">
 <h2>받은 날 하는 일</h2>
@@ -84,8 +90,8 @@ footer{font-size:15px;color:var(--mute)}
 <script>
 {
 const $=i=>document.getElementById(i),KEY="socratic-pi-setup-v1";
-const MODEL={5:"오렌지파이5 (기본형)",pro:"오렌지파이5 Pro"};
-const NETS={5:{router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"},pro:{ap:"파이 자체 와이파이",router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"}};
+const MODEL={5:"기본형",pro:"Pro"};
+const NETS={5:{router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"},pro:{ap:"파이 와이파이",router:"전용 공유기",lan:"교실 랜선",wifi:"교실 와이파이"}};
 const AP="10.42.0.1";
 const DEV={cb:"크롬북",win:"윈도 노트북",and:"안드로이드 패드",ipad:"아이패드"};
 const DEVINFO={
